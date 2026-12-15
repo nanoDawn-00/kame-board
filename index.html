@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>亀の情報ボード</title>
+  <meta name="description" content="毎朝のAI開発ネタ＆美少女プライズフィギュア新作まとめ">
+  <meta name="theme-color" content="#f6f7f9" id="theme-color-meta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="亀ボード">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kame-board-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0f17' : '#f6f7f9');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #eef1f5;
+      --header-bg: rgba(246, 247, 249, 0.84);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.11);
+      --ai-fg: #4f46e5;
+      --ai-bg: rgba(79, 70, 229, 0.10);
+      --fig-fg: #db2777;
+      --fig-bg: rgba(219, 39, 119, 0.10);
+      --star-fg: #d97706;
+      --star-bg: rgba(217, 119, 6, 0.12);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-subtle: #1b2434;
+      --header-bg: rgba(11, 15, 23, 0.84);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --ai-fg: #818cf8;
+      --ai-bg: rgba(129, 140, 248, 0.15);
+      --fig-fg: #f472b6;
+      --fig-bg: rgba(244, 114, 182, 0.15);
+      --star-fg: #fbbf24;
+      --star-bg: rgba(251, 191, 36, 0.15);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.22);
+      --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sticky Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Search Drawer */
+    .search-wrap {
+      display: none;
+      margin-bottom: 10px;
+    }
+
+    .search-wrap.open {
+      display: block;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-subtle);
+      border-radius: 13px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 10px;
+      height: 36px;
+      padding: 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab.active .tab-count {
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    /* Subtle PWA Install Tip */
+    .pwa-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .pwa-tip strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pwa-tip-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Date Group */
+    .date-group {
+      margin-bottom: 22px;
+    }
+
+    .date-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 2px 10px;
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .date-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-1px);
+      }
+    }
+
+    .card-row {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .thumb-wrap {
+      width: 92px;
+      height: 92px;
+      border-radius: 13px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      padding: 0;
+      display: block;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 480px) {
+      .thumb-wrap {
+        width: 106px;
+        height: 106px;
+      }
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-ai {
+      color: var(--ai-fg);
+      background: var(--ai-bg);
+    }
+
+    .badge-figure {
+      color: var(--fig-fg);
+      background: var(--fig-bg);
+    }
+
+    .source-pill {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .star-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: -4px -4px 0 0;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .star-btn:active {
+      transform: scale(0.88);
+    }
+
+    .star-btn.saved {
+      color: var(--star-fg);
+      background: var(--star-bg);
+    }
+
+    .star-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .card-title a:hover {
+      color: var(--accent);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .card-summary {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 4px 10px;
+      margin-right: -6px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .open-link:active,
+    .open-link:hover {
+      background: var(--accent-soft);
+    }
+
+    .open-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Empty & Loading */
+    .state-box {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .state-emoji {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #111;
+    }
+
+    .lightbox-caption {
+      color: #f1f5f9;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.5;
+      max-width: 480px;
+    }
+
+    /* Scroll to top */
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 30;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-hover);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      padding: 12px 16px 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="top-row">
+        <div class="brand">
+          <img class="brand-icon" src="./icon.svg" alt="亀の情報ボード">
+          <div class="brand-text">
+            <h1 class="brand-title">亀の情報ボード</h1>
+            <p class="brand-sub" id="updated-label">読み込み中...</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" id="search-toggle" type="button" aria-label="検索" aria-pressed="false" title="検索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="テーマ切り替え" title="ダークモード切り替え">
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="refresh-btn" type="button" aria-label="再読み込み" title="最新を読み込む">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap" id="search-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input class="search-input" id="search-input" type="search" placeholder="作品名・AIツール・キーワードで絞り込み..." autocomplete="off">
+          <button class="search-clear" id="search-clear" type="button" aria-label="検索クリア">×</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="カテゴリ">
+        <button class="tab active" data-tab="all" role="tab" aria-selected="true">すべて <span class="tab-count" id="count-all">0</span></button>
+        <button class="tab" data-tab="ai" role="tab" aria-selected="false">AI <span class="tab-count" id="count-ai">0</span></button>
+        <button class="tab" data-tab="figure" role="tab" aria-selected="false">フィギュア <span class="tab-count" id="count-figure">0</span></button>
+        <button class="tab" data-tab="saved" role="tab" aria-selected="false">★保存 <span class="tab-count" id="count-saved">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="pwa-tip" id="pwa-tip" style="display:none">
+      <span>スマホの共有メニューから<strong>「ホーム画面に追加」</strong>すると、1タップで開けます。</span>
+      <button class="pwa-tip-close" id="pwa-tip-close" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div id="feed">
+      <div class="state-box">読み込み中...</div>
+    </div>
+    <footer class="footer">アイデア亀の毎朝まとめ（AI 8:00 ／ プライズ 8:30）</footer>
+  </main>
+
+  <button class="to-top" id="to-top" type="button" aria-label="先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画像プレビュー">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_THEME = 'kame-board-theme';
+      const STORAGE_SAVED = 'kame-board-saved-v1';
+      const STORAGE_TIP = 'kame-board-pwa-tip-closed';
+
+      let allItems = [];
+      let activeTab = 'all';
+      let query = '';
+      let savedIds = loadSaved();
+
+      const feedEl = document.getElementById('feed');
+      const updatedEl = document.getElementById('updated-label');
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('theme-icon-sun');
+      const iconMoon = document.getElementById('theme-icon-moon');
+      const themeMeta = document.getElementById('theme-color-meta');
+      const searchToggle = document.getElementById('search-toggle');
+      const searchWrap = document.getElementById('search-wrap');
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const toTopBtn = document.getElementById('to-top');
+      const pwaTip = document.getElementById('pwa-tip');
+      const pwaTipClose = document.getElementById('pwa-tip-close');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SAVED);
+          return new Set(raw ? JSON.parse(raw) : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function persistSaved() {
+        try {
+          localStorage.setItem(STORAGE_SAVED, JSON.stringify(Array.from(savedIds)));
+        } catch (e) {}
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        iconSun.style.display = isDark ? 'block' : 'none';
+        iconMoon.style.display = isDark ? 'none' : 'block';
+        themeMeta.setAttribute('content', isDark ? '#0b0f17' : '#f6f7f9');
+        try {
+          localStorage.setItem(STORAGE_THEME, theme);
+        } catch (e) {}
+      }
+
+      applyTheme(document.documentElement.dataset.theme || 'light');
+
+      themeToggle.addEventListener('click', function () {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      // PWA tip visibility (mobile browser only, hidden in standalone)
+      (function initTip() {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        let closed = false;
+        try { closed = localStorage.getItem(STORAGE_TIP) === '1'; } catch (e) {}
+        if (!isStandalone && isMobile && !closed) {
+          pwaTip.style.display = 'flex';
+        }
+        pwaTipClose.addEventListener('click', function () {
+          pwaTip.style.display = 'none';
+          try { localStorage.setItem(STORAGE_TIP, '1'); } catch (e) {}
+        });
+      })();
+
+      searchToggle.addEventListener('click', function () {
+        const isOpen = searchWrap.classList.toggle('open');
+        searchToggle.setAttribute('aria-pressed', String(isOpen));
+        if (isOpen) {
+          searchInput.focus();
+        } else if (query) {
+          query = '';
+          searchInput.value = '';
+          searchClear.classList.remove('visible');
+          render();
+        }
+      });
+
+      searchInput.addEventListener('input', function () {
+        query = searchInput.value.trim();
+        searchClear.classList.toggle('visible', query.length > 0);
+        render();
+      });
+
+      searchClear.addEventListener('click', function () {
+        query = '';
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        searchInput.focus();
+        render();
+      });
+
+      document.querySelectorAll('.tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            const on = t.dataset.tab === activeTab;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', String(on));
+          });
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        loadData(true);
+      });
+
+      window.addEventListener('scroll', function () {
+        toTopBtn.classList.toggle('visible', window.scrollY > 360);
+      }, { passive: true });
+
+      toTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      lightbox.addEventListener('click', function () {
+        lightbox.classList.remove('open');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+      });
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDateHeading(dateStr) {
+        if (!dateStr) return '日付未設定';
+        const parts = dateStr.split('-').map(Number);
+        if (parts.length !== 3) return dateStr;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const days = ['日', '月', '火', '水', '木', '金', '土'];
+        return parts[0] + '年' + parts[1] + '月' + parts[2] + '日（' + days[d.getDay()] + '）';
+      }
+
+      function formatUpdated(iso) {
+        if (!iso) return '最新データ';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '更新: ' + iso;
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return '最終更新 ' + m + '/' + day + ' ' + hh + ':' + mm;
+      }
+
+      function updateCounts() {
+        const aiCount = allItems.filter(function (i) { return i.kind === 'ai'; }).length;
+        const figCount = allItems.filter(function (i) { return i.kind === 'figure'; }).length;
+        const savedCount = allItems.filter(function (i) { return savedIds.has(i.id); }).length;
+        document.getElementById('count-all').textContent = allItems.length;
+        document.getElementById('count-ai').textContent = aiCount;
+        document.getElementById('count-figure').textContent = figCount;
+        document.getElementById('count-saved').textContent = savedCount;
+      }
+
+      function getFiltered() {
+        const q = query.toLowerCase();
+        return allItems.filter(function (item) {
+          if (activeTab === 'ai' && item.kind !== 'ai') return false;
+          if (activeTab === 'figure' && item.kind !== 'figure') return false;
+          if (activeTab === 'saved' && !savedIds.has(item.id)) return false;
+          if (q) {
+            const hay = [item.title, item.meta, item.summary, item.source_name, item.date].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCard(item) {
+        const isSaved = savedIds.has(item.id);
+        const isFig = item.kind === 'figure';
+        const badgeClass = isFig ? 'badge-figure' : 'badge-ai';
+        const badgeText = isFig ? 'フィギュア' : 'AIネタ';
+        const metaChips = (item.meta || '')
+          .split('／')
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean)
+          .map(function (s) { return '<span class="meta-chip">' + escapeHtml(s) + '</span>'; })
+          .join('');
+
+        const safeUrl = escapeHtml(item.url || '#');
+        const thumbHtml = item.image
+          ? '<button class="thumb-wrap" type="button" data-zoom="' + escapeHtml(item.image) + '" data-caption="' + escapeHtml(item.title) + '" aria-label="画像を拡大">' +
+              '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '" loading="lazy">' +
+            '</button>'
+          : '';
+
+        const starSvg = isSaved
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+
+        return (
+          '<article class="card">' +
+            '<div class="card-row">' +
+              thumbHtml +
+              '<div class="card-body">' +
+                '<div class="card-top">' +
+                  '<div class="badges">' +
+                    '<span class="badge ' + badgeClass + '">' + badgeText + '</span>' +
+                    (item.source_name ? '<span class="source-pill">' + escapeHtml(item.source_name) + '</span>' : '') +
+                  '</div>' +
+                  '<button class="star-btn ' + (isSaved ? 'saved' : '') + '" type="button" data-save-id="' + escapeHtml(item.id) + '" aria-label="' + (isSaved ? '保存を解除' : 'あとで見るに保存') + '">' +
+                    starSvg +
+                  '</button>' +
+                '</div>' +
+                '<h2 class="card-title"><a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.title) + '</a></h2>' +
+                (metaChips ? '<div class="card-meta">' + metaChips + '</div>' : '') +
+                (item.summary ? '<p class="card-summary">' + escapeHtml(item.summary) + '</p>' : '') +
+                '<div class="card-footer">' +
+                  '<a class="open-link" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">' +
+                    '元記事を開く' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function render() {
+        updateCounts();
+        const items = getFiltered();
+        if (!items.length) {
+          const msg = activeTab === 'saved'
+            ? '<span class="state-emoji">★</span>保存した記事はまだありません。<br>気になるカードの星をタップしてピン留めできます。'
+            : '<span class="state-emoji">🐢</span>該当する記事が見つかりませんでした。';
+          feedEl.innerHTML = '<div class="state-box">' + msg + '</div>';
+          return;
+        }
+
+        const groups = new Map();
+        items.forEach(function (item) {
+          const key = item.date || 'unknown';
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(item);
+        });
+
+        let html = '';
+        groups.forEach(function (list, dateKey) {
+          html +=
+            '<section class="date-group">' +
+              '<div class="date-header">' +
+                '<span class="date-label">' + escapeHtml(formatDateHeading(dateKey)) + '</span>' +
+                '<span class="date-count">' + list.length + '件</span>' +
+              '</div>' +
+              '<div class="card-list">' +
+                list.map(renderCard).join('') +
+              '</div>' +
+            '</section>';
+        });
+        feedEl.innerHTML = html;
+      }
+
+      feedEl.addEventListener('click', function (e) {
+        const starBtn = e.target.closest('[data-save-id]');
+        if (starBtn) {
+          const id = starBtn.getAttribute('data-save-id');
+          if (savedIds.has(id)) savedIds.delete(id);
+          else savedIds.add(id);
+          persistSaved();
+          render();
+          return;
+        }
+        const zoomBtn = e.target.closest('[data-zoom]');
+        if (zoomBtn) {
+          lightboxImg.src = zoomBtn.getAttribute('data-zoom');
+          lightboxImg.alt = zoomBtn.getAttribute('data-caption') || '';
+          lightboxCaption.textContent = zoomBtn.getAttribute('data-caption') || '';
+          lightbox.classList.add('open');
+        }
+      });
+
+      function sortItems(list) {
+        return list.slice().sort(function (a, b) {
+          const dc = String(b.date || '').localeCompare(String(a.date || ''));
+          if (dc !== 0) return dc;
+          const kc = (a.kind === 'figure' ? 0 : 1) - (b.kind === 'figure' ? 0 : 1);
+          if (kc !== 0) return kc;
+          return (Number(a.order) || 0) - (Number(b.order) || 0);
+        });
+      }
+
+      async function loadData(bustCache) {
+        if (bustCache) updatedEl.textContent = '更新中...';
+        try {
+          const res = await fetch('./data/items.json?v=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          allItems = sortItems(Array.isArray(data.items) ? data.items : []);
+          updatedEl.textContent = formatUpdated(data.updatedAt);
+          render();
+        } catch (err) {
+          updatedEl.textContent = '読み込みエラー';
+          feedEl.innerHTML = '<div class="state-box"><span class="state-emoji">⚠️</span>データの読み込みに失敗しました。<br>しばらくしてから右上の更新ボタンを押してください。</div>';
+        }
+      }
+
+      loadData(false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Legs & tail -->
+  <ellipse cx="148" cy="346" rx="28" ry="20" fill="#a7f3d0"/>
+  <ellipse cx="332" cy="346" rx="28" ry="20" fill="#a7f3d0"/>
+  <polygon points="108,308 76,320 112,330" fill="#a7f3d0"/>
+  <!-- Head -->
+  <circle cx="392" cy="274" r="46" fill="#ecfdf5"/>
+  <circle cx="406" cy="264" r="8" fill="#064e3b"/>
+  <path d="M396 292 Q410 302 422 292" fill="none" stroke="#064e3b" stroke-width="6" stroke-linecap="round"/>
+  <!-- Shell -->
+  <path d="M106 312 C106 184 360 184 360 312 Z" fill="url(#shell)"/>
+  <path d="M100 312 H366" stroke="#065f46" stroke-width="14" stroke-linecap="round"/>
+  <!-- Shell pattern -->
+  <polygon points="233,210 278,242 260,294 206,294 188,242" fill="none" stroke="#10b981" stroke-width="10" stroke-linejoin="round"/>
+  <line x1="233" y1="210" x2="233" y2="188" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+  <line x1="188" y1="242" x2="132" y2="256" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+  <line x1="278" y1="242" x2="334" y2="256" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+</svg>
