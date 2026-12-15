@@ -637,6 +637,92 @@
       max-width: 480px;
     }
 
+    /* Vault Link Modal (local-only, never stored in repo) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .modal-desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .modal-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .brand-icon {
+      cursor: pointer;
+      user-select: none;
+    }
+
     /* Scroll to top */
     .to-top {
       position: fixed;
@@ -679,13 +765,19 @@
     <div class="header-inner">
       <div class="top-row">
         <div class="brand">
-          <img class="brand-icon" src="./icon.svg" alt="亀の情報ボード">
+          <img class="brand-icon" id="brand-icon" src="./icon.svg" alt="亀の情報ボード">
           <div class="brand-text">
             <h1 class="brand-title">亀の情報ボード</h1>
             <p class="brand-sub" id="updated-label">読み込み中...</p>
           </div>
         </div>
         <div class="actions">
+          <a class="icon-btn" id="vault-btn" href="#" aria-label="非公開ボードへ" title="非公開ボードを開く" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </a>
           <button class="icon-btn" id="search-toggle" type="button" aria-label="検索" aria-pressed="false" title="検索">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="7"></circle>
@@ -754,11 +846,24 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="vault-modal" role="dialog" aria-modal="true" aria-label="非公開ボード設定">
+    <div class="modal-card">
+      <h2 class="modal-title">非公開ボードのリンク設定</h2>
+      <p class="modal-desc">この端末のブラウザ内にだけ保存されます（空にして保存するとボタンを非表示にします）。</p>
+      <input class="modal-input" id="vault-input" type="url" placeholder="http://... または https://..." autocomplete="off">
+      <div class="modal-actions">
+        <button class="modal-btn" id="vault-cancel" type="button">キャンセル</button>
+        <button class="modal-btn modal-btn-primary" id="vault-save" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_THEME = 'kame-board-theme';
       const STORAGE_SAVED = 'kame-board-saved-v1';
       const STORAGE_TIP = 'kame-board-pwa-tip-closed';
+      const STORAGE_VAULT = 'kame-board-vault-url-v1';
 
       let allItems = [];
       let activeTab = 'all';
@@ -1075,6 +1180,72 @@
       }
 
       loadData(false);
+
+      // Local-only private board link (never hardcoded in public HTML)
+      (function initVaultLink() {
+        const brandIcon = document.getElementById('brand-icon');
+        const vaultBtn = document.getElementById('vault-btn');
+        const vaultModal = document.getElementById('vault-modal');
+        const vaultInput = document.getElementById('vault-input');
+        const vaultCancel = document.getElementById('vault-cancel');
+        const vaultSave = document.getElementById('vault-save');
+
+        function getVaultUrl() {
+          try { return localStorage.getItem(STORAGE_VAULT) || ''; } catch (e) { return ''; }
+        }
+        function setVaultUrl(u) {
+          const val = (u || '').trim();
+          try {
+            if (val && /^https?:\/\//i.test(val)) localStorage.setItem(STORAGE_VAULT, val);
+            else localStorage.removeItem(STORAGE_VAULT);
+          } catch (e) {}
+          syncVaultButton();
+        }
+        function syncVaultButton() {
+          const url = getVaultUrl();
+          if (url) {
+            vaultBtn.href = url;
+            vaultBtn.style.display = 'inline-flex';
+          } else {
+            vaultBtn.style.display = 'none';
+          }
+        }
+
+        // One-time setup via URL fragment: #vault=<encoded-url>
+        if (window.location.hash && window.location.hash.startsWith('#vault=')) {
+          const decoded = decodeURIComponent(window.location.hash.slice(7));
+          if (/^https?:\/\//i.test(decoded)) {
+            setVaultUrl(decoded);
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }
+        syncVaultButton();
+
+        // Triple-tap brand icon to edit or clear
+        let tapCount = 0;
+        let tapTimer = null;
+        brandIcon.addEventListener('click', function () {
+          tapCount += 1;
+          clearTimeout(tapTimer);
+          if (tapCount >= 3) {
+            tapCount = 0;
+            vaultInput.value = getVaultUrl();
+            vaultModal.classList.add('open');
+            setTimeout(function () { vaultInput.focus(); }, 50);
+          } else {
+            tapTimer = setTimeout(function () { tapCount = 0; }, 1200);
+          }
+        });
+
+        vaultCancel.addEventListener('click', function () { vaultModal.classList.remove('open'); });
+        vaultModal.addEventListener('click', function (e) { if (e.target === vaultModal) vaultModal.classList.remove('open'); });
+        vaultSave.addEventListener('click', function () {
+          setVaultUrl(vaultInput.value);
+          vaultModal.classList.remove('open');
+        });
+      })();
     })();
   </script>
 </body>
