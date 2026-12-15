@@ -1,5 +1,5 @@
 {
-    "updatedAt":  "2026-12-16T08:02:00+09:00",
+    "updatedAt":  "2026-12-16T08:31:09+09:00",
     "items":  [
                   {
                       "id":  "ai-1216-astra",
@@ -167,6 +167,30 @@
                       "summary":  "デート・ア・ライブから七罪のプライズフィギュアが登場予定。彩色原型が公開されています。",
                       "url":  "https://figsoku.net/blog-entry-542267.html",
                       "image":  "images/fig-542267.jpg",
+                      "source_name":  "fig速"
+                  },
+                  {
+                      "id":  "fig-542743",
+                      "kind":  "figure",
+                      "date":  "2026-12-16",
+                      "order":  7,
+                      "title":  "【勝利の女神:NIKKE】GiGO限定 ホワイト・オータム プライズフィギュア（3体）",
+                      "meta":  "GiGO ／ フィギュア化決定（登場時期未発表）",
+                      "summary":  "「勝利の女神：NIKKE×GiGOキャンペーン ホワイト・オータム」の等身描き起こしイラストを元にした3体のプライズフィギュア化が決定しました。",
+                      "url":  "https://figsoku.net/blog-entry-542743.html",
+                      "image":  "images/fig-542743.jpg",
+                      "source_name":  "fig速"
+                  },
+                  {
+                      "id":  "fig-541545",
+                      "kind":  "figure",
+                      "date":  "2026-12-16",
+                      "order":  8,
+                      "title":  "【ぶいすぽっ！】GiGO限定 Play with paint-vol11 蝶屋はなび / 甘結もか",
+                      "meta":  "GiGO ／ 2026年12月16日登場予定",
+                      "summary":  "ぶいすぽっ！スケールフィギュア「Play with paint-vol11」の蝶屋はなび・甘結もか（GiGO限定）。彩色原型と追加画像が公開され、本日登場予定です。",
+                      "url":  "https://figsoku.net/blog-entry-541545.html",
+                      "image":  "images/fig-541545.jpg",
                       "source_name":  "fig速"
                   },
                   {
