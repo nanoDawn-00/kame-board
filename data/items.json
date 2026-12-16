@@ -1,6 +1,86 @@
 {
-    "updatedAt":  "2026-12-16T08:31:09+09:00",
+    "updatedAt":  "2026-12-16T15:17:53+09:00",
     "items":  [
+                  {
+                      "id":  "oshi-1216-rupa-collab",
+                      "kind":  "anime",
+                      "date":  "2026-12-16",
+                      "order":  3,
+                      "favorite":  true,
+                      "matched_watch":  [
+                                            "ルパ"
+                                        ],
+                      "title":  "【ガールズバンドクライ×楽園追放】アクリルフィギュアスタンド ルパ",
+                      "meta":  "中外鉱業 ／ 2027年2月以降順次発送予定",
+                      "summary":  "『ガールズバンドクライ』と『楽園追放 心のレゾナンス』のコラボ描き下ろしイラストを使用したルパのアクリルフィギュアスタンド。",
+                      "url":  "https://www.chugai-contents.jp/shopdetail/000000016795/",
+                      "image":  "images/oshi-rupa-collab.jpg",
+                      "source_name":  "Chugaionline"
+                  },
+                  {
+                      "id":  "oshi-1216-rupa-bday",
+                      "kind":  "anime",
+                      "date":  "2026-12-16",
+                      "order":  4,
+                      "favorite":  true,
+                      "matched_watch":  [
+                                            "ルパ"
+                                        ],
+                      "title":  "【ガールズバンドクライ】2026年ルパ誕生日グッズ＆劇場版新作（2027/5/21公開）",
+                      "meta":  "公式サイト ／ 劇場版2027年5月21日公開決定",
+                      "summary":  "公式サイトにて2026年ルパ誕生日グッズ情報が公開中。劇場版新作『ガールズバンドクライ The Movie』も2027年5月21日公開が決定しています。",
+                      "url":  "https://girls-band-cry.com/news/post-477.html",
+                      "image":  "images/oshi-rupa-bday.jpg",
+                      "source_name":  "ガルクラ公式"
+                  },
+                  {
+                      "id":  "oshi-1216-ume-begrazia",
+                      "kind":  "figure",
+                      "date":  "2026-12-16",
+                      "order":  0,
+                      "favorite":  true,
+                      "matched_watch":  [
+                                            "花海佑芽"
+                                        ],
+                      "title":  "【学園アイドルマスター】花海佑芽 Begrazia Ver. 1/7スケールフィギュア",
+                      "meta":  "デザインココ ／ 予約受付中（〜2027/3/4） ／ 2028年1月発売予定",
+                      "summary":  "「Star-mine」衣装の花海佑芽が1/7スケールフィギュア化（税込27,500円）。秦谷美鈴・十王星南と3種連動のステージ風ディスプレイマット特典あり。",
+                      "url":  "https://prtimes.jp/main/html/rd/p/000000111.000089834.html",
+                      "image":  "images/oshi-ume-begrazia.jpg",
+                      "source_name":  "PR TIMES"
+                  },
+                  {
+                      "id":  "oshi-1216-ume-espresto",
+                      "kind":  "figure",
+                      "date":  "2026-12-16",
+                      "order":  1,
+                      "favorite":  true,
+                      "matched_watch":  [
+                                            "花海佑芽"
+                                        ],
+                      "title":  "【学園アイドルマスター】ESPRESTO-Sugary angel- 花海佑芽（プライズ）",
+                      "meta":  "バンプレスト ／ 2027年4月登場予定",
+                      "summary":  "天使モチーフの衣装・羽・花飾りで立体化された花海佑芽のプライズフィギュア。姉・花海咲季（Sugary devil）と対になるシリーズ展開です。",
+                      "url":  "https://hobby.watch.impress.co.jp/docs/news/2151222.html",
+                      "image":  "images/oshi-ume-espresto.jpg",
+                      "source_name":  "HOBBY Watch"
+                  },
+                  {
+                      "id":  "oshi-1216-rupa-scale",
+                      "kind":  "figure",
+                      "date":  "2026-12-16",
+                      "order":  2,
+                      "favorite":  true,
+                      "matched_watch":  [
+                                            "ルパ"
+                                        ],
+                      "title":  "【ガールズバンドクライ】「夏を満喫して叫べ」シリーズ-NO.3- ルパ 1/7スケールフィギュア",
+                      "meta":  "妲域（あみあみ予約中） ／ 2027年4月発売予定",
+                      "summary":  "手島nari氏の描き下ろしイラストを元にしたルパの1/7スケール完成品フィギュア。あみあみ等で予約受付中です。",
+                      "url":  "https://prtimes.jp/main/html/rd/p/000003388.000025615.html",
+                      "image":  "images/oshi-rupa-scale.jpg",
+                      "source_name":  "PR TIMES"
+                  },
                   {
                       "id":  "ai-1216-astra",
                       "kind":  "ai",
