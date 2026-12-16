@@ -24,7 +24,7 @@ foreach ($item in $incoming) {
   $byId[$item.id] = $item
 }
 
-$merged = $byId.Values | Sort-Object -Property @{Expression={$_.date}; Descending=$true}, @{Expression={$_.kind}; Ascending=$true}, @{Expression={[int]$_.order}; Ascending=$true}
+$merged = $byId.Values | Sort-Object -Property @{Expression={$_.date}; Descending=$true}, @{Expression={if ($_.favorite) { 0 } else { 1 }}; Ascending=$true}, @{Expression={$_.kind}; Ascending=$true}, @{Expression={[int]$_.order}; Ascending=$true}
 
 $payload = [ordered]@{
   updatedAt = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ssK")

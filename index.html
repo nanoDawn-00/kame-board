@@ -41,6 +41,11 @@
       --ai-bg: rgba(79, 70, 229, 0.10);
       --fig-fg: #db2777;
       --fig-bg: rgba(219, 39, 119, 0.10);
+      --anime-fg: #0284c7;
+      --anime-bg: rgba(2, 132, 199, 0.11);
+      --oshi-fg: #b45309;
+      --oshi-bg: rgba(245, 158, 11, 0.16);
+      --oshi-border: rgba(245, 158, 11, 0.55);
       --star-fg: #d97706;
       --star-bg: rgba(217, 119, 6, 0.12);
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
@@ -66,6 +71,11 @@
       --ai-bg: rgba(129, 140, 248, 0.15);
       --fig-fg: #f472b6;
       --fig-bg: rgba(244, 114, 182, 0.15);
+      --anime-fg: #38bdf8;
+      --anime-bg: rgba(56, 189, 248, 0.16);
+      --oshi-fg: #fbbf24;
+      --oshi-bg: rgba(251, 191, 36, 0.18);
+      --oshi-border: rgba(251, 191, 36, 0.50);
       --star-fg: #fbbf24;
       --star-bg: rgba(251, 191, 36, 0.15);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.22);
@@ -267,8 +277,8 @@
     /* Segmented Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
       padding: 4px;
       background: var(--surface-subtle);
       border-radius: 13px;
@@ -280,13 +290,13 @@
       color: var(--text-secondary);
       border-radius: 10px;
       height: 36px;
-      padding: 0 6px;
-      font-size: 13px;
+      padding: 0 2px;
+      font-size: 11.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
@@ -391,6 +401,11 @@
       transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
+    .card.is-oshi {
+      border-color: var(--oshi-border);
+      box-shadow: 0 0 0 1px var(--oshi-bg), var(--shadow-sm);
+    }
+
     @media (hover: hover) {
       .card:hover {
         border-color: var(--border-strong);
@@ -473,6 +488,63 @@
     .badge-figure {
       color: var(--fig-fg);
       background: var(--fig-bg);
+    }
+
+    .badge-anime {
+      color: var(--anime-fg);
+      background: var(--anime-bg);
+    }
+
+    .badge-oshi {
+      color: var(--oshi-fg);
+      background: var(--oshi-bg);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 12px;
+    }
+
+    .watch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--oshi-bg);
+      color: var(--oshi-fg);
+    }
+
+    .watch-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .modal-section-label {
+      margin: 10px 0 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .modal-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .modal-row .modal-input {
+      margin-bottom: 0;
+      flex: 1;
     }
 
     .source-pill {
@@ -778,6 +850,11 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
           </a>
+          <button class="icon-btn" id="oshi-toggle" type="button" aria-label="推しリスト" title="推しウォッチリスト">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8L20 10.5l-4.9 3.6 1.9 5.9L12 16.4 7 20l1.9-5.9L4 10.5l6.1-1.7z"></path>
+            </svg>
+          </button>
           <button class="icon-btn" id="search-toggle" type="button" aria-label="検索" aria-pressed="false" title="検索">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="7"></circle>
@@ -815,6 +892,7 @@
 
       <nav class="tabs" role="tablist" aria-label="カテゴリ">
         <button class="tab active" data-tab="all" role="tab" aria-selected="true">すべて <span class="tab-count" id="count-all">0</span></button>
+        <button class="tab" data-tab="oshi" role="tab" aria-selected="false">✨推し <span class="tab-count" id="count-oshi">0</span></button>
         <button class="tab" data-tab="ai" role="tab" aria-selected="false">AI <span class="tab-count" id="count-ai">0</span></button>
         <button class="tab" data-tab="figure" role="tab" aria-selected="false">フィギュア <span class="tab-count" id="count-figure">0</span></button>
         <button class="tab" data-tab="saved" role="tab" aria-selected="false">★保存 <span class="tab-count" id="count-saved">0</span></button>
@@ -858,14 +936,35 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="oshi-modal" role="dialog" aria-modal="true" aria-label="推しウォッチリスト">
+    <div class="modal-card">
+      <h2 class="modal-title">✨ 推しウォッチリスト</h2>
+      <p class="modal-desc">アイデア亀に「〇〇を推しに追加して」と伝えると毎朝の自動収集対象になります。ここに追加した語はこの端末でのハイライトにも即反映されます。</p>
+      <div class="modal-section-label">自動収集に登録中（アイデア亀）</div>
+      <div class="chip-list" id="oshi-server-list"></div>
+      <div class="modal-section-label">この端末だけのハイライト追加</div>
+      <div class="modal-row">
+        <input class="modal-input" id="oshi-local-input" type="text" placeholder="作品名やキャラ名を追加..." autocomplete="off">
+        <button class="modal-btn modal-btn-primary" id="oshi-local-add" type="button">追加</button>
+      </div>
+      <div class="chip-list" id="oshi-local-list"></div>
+      <div class="modal-actions">
+        <button class="modal-btn" id="oshi-close" type="button">閉じる</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_THEME = 'kame-board-theme';
       const STORAGE_SAVED = 'kame-board-saved-v1';
       const STORAGE_TIP = 'kame-board-pwa-tip-closed';
       const STORAGE_VAULT = 'kame-board-vault-url-v1';
+      const STORAGE_LOCAL_OSHI = 'kame-board-local-oshi-v1';
 
       let allItems = [];
+      let serverWatchlist = [];
+      let localWatchlist = loadLocalOshi();
       let activeTab = 'all';
       let query = '';
       let savedIds = loadSaved();
@@ -895,6 +994,43 @@
         } catch (e) {
           return new Set();
         }
+      }
+
+      function loadLocalOshi() {
+        try {
+          const raw = localStorage.getItem(STORAGE_LOCAL_OSHI);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr.filter(Boolean) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function persistLocalOshi() {
+        try {
+          localStorage.setItem(STORAGE_LOCAL_OSHI, JSON.stringify(localWatchlist));
+        } catch (e) {}
+      }
+
+      function getWatchMatches(item) {
+        const matched = new Set(Array.isArray(item.matched_watch) ? item.matched_watch : []);
+        const hay = [item.title, item.meta, item.summary].join(' ').toLowerCase();
+        serverWatchlist.forEach(function (entry) {
+          const terms = [entry.name].concat(entry.aliases || []).filter(Boolean);
+          if (terms.some(function (t) { return hay.includes(String(t).toLowerCase()); })) {
+            matched.add(entry.name);
+          }
+        });
+        localWatchlist.forEach(function (kw) {
+          if (kw && hay.includes(String(kw).toLowerCase())) {
+            matched.add(kw);
+          }
+        });
+        return Array.from(matched);
+      }
+
+      function isOshiItem(item) {
+        return Boolean(item.favorite) || getWatchMatches(item).length > 0;
       }
 
       function persistSaved() {
@@ -1026,10 +1162,12 @@
       }
 
       function updateCounts() {
+        const oshiCount = allItems.filter(isOshiItem).length;
         const aiCount = allItems.filter(function (i) { return i.kind === 'ai'; }).length;
         const figCount = allItems.filter(function (i) { return i.kind === 'figure'; }).length;
         const savedCount = allItems.filter(function (i) { return savedIds.has(i.id); }).length;
         document.getElementById('count-all').textContent = allItems.length;
+        document.getElementById('count-oshi').textContent = oshiCount;
         document.getElementById('count-ai').textContent = aiCount;
         document.getElementById('count-figure').textContent = figCount;
         document.getElementById('count-saved').textContent = savedCount;
@@ -1038,6 +1176,7 @@
       function getFiltered() {
         const q = query.toLowerCase();
         return allItems.filter(function (item) {
+          if (activeTab === 'oshi' && !isOshiItem(item)) return false;
           if (activeTab === 'ai' && item.kind !== 'ai') return false;
           if (activeTab === 'figure' && item.kind !== 'figure') return false;
           if (activeTab === 'saved' && !savedIds.has(item.id)) return false;
@@ -1051,9 +1190,15 @@
 
       function renderCard(item) {
         const isSaved = savedIds.has(item.id);
+        const matches = getWatchMatches(item);
+        const isOshi = Boolean(item.favorite) || matches.length > 0;
         const isFig = item.kind === 'figure';
-        const badgeClass = isFig ? 'badge-figure' : 'badge-ai';
-        const badgeText = isFig ? 'フィギュア' : 'AIネタ';
+        const isAnime = item.kind === 'anime';
+        const badgeClass = isFig ? 'badge-figure' : (isAnime ? 'badge-anime' : 'badge-ai');
+        const badgeText = isFig ? 'フィギュア' : (isAnime ? 'アニメ・他' : 'AIネタ');
+        const oshiBadge = isOshi
+          ? '<span class="badge badge-oshi">✨ ' + escapeHtml(matches.length ? matches[0] : '推し') + '</span>'
+          : '';
         const metaChips = (item.meta || '')
           .split('／')
           .map(function (s) { return s.trim(); })
@@ -1073,12 +1218,13 @@
           : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
 
         return (
-          '<article class="card">' +
+          '<article class="card' + (isOshi ? ' is-oshi' : '') + '">' +
             '<div class="card-row">' +
               thumbHtml +
               '<div class="card-body">' +
                 '<div class="card-top">' +
                   '<div class="badges">' +
+                    oshiBadge +
                     '<span class="badge ' + badgeClass + '">' + badgeText + '</span>' +
                     (item.source_name ? '<span class="source-pill">' + escapeHtml(item.source_name) + '</span>' : '') +
                   '</div>' +
@@ -1103,11 +1249,13 @@
 
       function render() {
         updateCounts();
-        const items = getFiltered();
+        const items = sortItems(getFiltered());
         if (!items.length) {
           const msg = activeTab === 'saved'
             ? '<span class="state-emoji">★</span>保存した記事はまだありません。<br>気になるカードの星をタップしてピン留めできます。'
-            : '<span class="state-emoji">🐢</span>該当する記事が見つかりませんでした。';
+            : activeTab === 'oshi'
+              ? '<span class="state-emoji">✨</span>推しに一致する記事はまだありません。<br>アイデア亀に「〇〇を推しに追加して」と伝えるか、右上の✨から登録できます。'
+              : '<span class="state-emoji">🐢</span>該当する記事が見つかりませんでした。';
           feedEl.innerHTML = '<div class="state-box">' + msg + '</div>';
           return;
         }
@@ -1158,7 +1306,9 @@
         return list.slice().sort(function (a, b) {
           const dc = String(b.date || '').localeCompare(String(a.date || ''));
           if (dc !== 0) return dc;
-          const kc = (a.kind === 'figure' ? 0 : 1) - (b.kind === 'figure' ? 0 : 1);
+          const oc = (isOshiItem(b) ? 1 : 0) - (isOshiItem(a) ? 1 : 0);
+          if (oc !== 0) return oc;
+          const kc = (a.kind === 'figure' ? 0 : (a.kind === 'anime' ? 1 : 2)) - (b.kind === 'figure' ? 0 : (b.kind === 'anime' ? 1 : 2));
           if (kc !== 0) return kc;
           return (Number(a.order) || 0) - (Number(b.order) || 0);
         });
@@ -1167,17 +1317,71 @@
       async function loadData(bustCache) {
         if (bustCache) updatedEl.textContent = '更新中...';
         try {
-          const res = await fetch('./data/items.json?v=' + Date.now(), { cache: 'no-store' });
+          const [res, wlRes] = await Promise.all([
+            fetch('./data/items.json?v=' + Date.now(), { cache: 'no-store' }),
+            fetch('./data/watchlist.json?v=' + Date.now(), { cache: 'no-store' }).catch(function () { return null; }),
+          ]);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
+          if (wlRes && wlRes.ok) {
+            const wlData = await wlRes.json();
+            serverWatchlist = Array.isArray(wlData.entries) ? wlData.entries : [];
+          }
           allItems = sortItems(Array.isArray(data.items) ? data.items : []);
           updatedEl.textContent = formatUpdated(data.updatedAt);
           render();
+          renderOshiModalLists();
         } catch (err) {
           updatedEl.textContent = '読み込みエラー';
           feedEl.innerHTML = '<div class="state-box"><span class="state-emoji">⚠️</span>データの読み込みに失敗しました。<br>しばらくしてから右上の更新ボタンを押してください。</div>';
         }
       }
+
+      const oshiToggle = document.getElementById('oshi-toggle');
+      const oshiModal = document.getElementById('oshi-modal');
+      const oshiClose = document.getElementById('oshi-close');
+      const oshiServerList = document.getElementById('oshi-server-list');
+      const oshiLocalList = document.getElementById('oshi-local-list');
+      const oshiLocalInput = document.getElementById('oshi-local-input');
+      const oshiLocalAdd = document.getElementById('oshi-local-add');
+
+      function renderOshiModalLists() {
+        oshiServerList.innerHTML = serverWatchlist.length
+          ? serverWatchlist.map(function (e) { return '<span class="watch-chip">✨ ' + escapeHtml(e.name) + '</span>'; }).join('')
+          : '<span class="source-pill">まだ登録なし（チャットで追加できます）</span>';
+        oshiLocalList.innerHTML = localWatchlist.length
+          ? localWatchlist.map(function (kw) {
+              return '<span class="watch-chip">' + escapeHtml(kw) + '<button type="button" data-rm-oshi="' + escapeHtml(kw) + '" aria-label="削除">×</button></span>';
+            }).join('')
+          : '<span class="source-pill">なし</span>';
+      }
+
+      oshiToggle.addEventListener('click', function () {
+        renderOshiModalLists();
+        oshiModal.classList.add('open');
+      });
+      oshiClose.addEventListener('click', function () { oshiModal.classList.remove('open'); });
+      oshiModal.addEventListener('click', function (e) { if (e.target === oshiModal) oshiModal.classList.remove('open'); });
+      oshiLocalAdd.addEventListener('click', function () {
+        const v = oshiLocalInput.value.trim();
+        if (v && !localWatchlist.includes(v)) {
+          localWatchlist.push(v);
+          persistLocalOshi();
+          oshiLocalInput.value = '';
+          renderOshiModalLists();
+          render();
+        }
+      });
+      oshiLocalInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') oshiLocalAdd.click(); });
+      oshiLocalList.addEventListener('click', function (e) {
+        const rm = e.target.closest('[data-rm-oshi]');
+        if (!rm) return;
+        const kw = rm.getAttribute('data-rm-oshi');
+        localWatchlist = localWatchlist.filter(function (x) { return x !== kw; });
+        persistLocalOshi();
+        renderOshiModalLists();
+        render();
+      });
 
       loadData(false);
 
