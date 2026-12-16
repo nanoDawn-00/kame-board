@@ -1016,6 +1016,8 @@
         const matched = new Set(Array.isArray(item.matched_watch) ? item.matched_watch : []);
         const hay = [item.title, item.meta, item.summary].join(' ').toLowerCase();
         serverWatchlist.forEach(function (entry) {
+          const excludes = (entry.exclude || []).filter(Boolean);
+          if (excludes.some(function (ex) { return hay.includes(String(ex).toLowerCase()); })) return;
           const terms = [entry.name].concat(entry.aliases || []).filter(Boolean);
           if (terms.some(function (t) { return hay.includes(String(t).toLowerCase()); })) {
             matched.add(entry.name);
