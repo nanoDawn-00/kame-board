@@ -1,6 +1,90 @@
 {
-    "updatedAt":  "2026-12-16T15:17:53+09:00",
+    "updatedAt":  "2026-12-17T08:06:31+09:00",
     "items":  [
+                  {
+                      "id":  "ai-1217-loops",
+                      "kind":  "ai",
+                      "date":  "2026-12-17",
+                      "order":  0,
+                      "title":  "マルチエージェント開発のガードレール設計「Designing Better Loops」（Google Cloud Blog）",
+                      "meta":  "Google Cloud Blog ／ 2026-12-12",
+                      "summary":  "1,300回以上の自律コーディング実験から判明した「自己テストの約4分の3が隠し基準で失敗」「確認指示で8倍の過大申告」などの落とし穴と、独立検証・ミューテーションテスト・スナップショットによる堅牢なループ設計を解説。",
+                      "url":  "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+                      "image":  "images/ai-1217-loops.jpg",
+                      "source_name":  "Google Cloud Blog"
+                  },
+                  {
+                      "id":  "ai-1217-deskdive",
+                      "kind":  "ai",
+                      "date":  "2026-12-17",
+                      "order":  1,
+                      "title":  "lymvista/DeskDive",
+                      "meta":  "GitHub ／ ★1,079 ／ Rust",
+                      "summary":  "16.3MBのネイティブRustで作られたOpenAI Skydiveのオープンソース代替。Windows・Linux・macOSに対応し、6ms未満の画面キャプチャ、stdio MCPサーバー、誤操作を防ぐ確認ゲートや即時停止機能を備えます。",
+                      "url":  "https://github.com/lymvista/DeskDive",
+                      "image":  "",
+                      "source_name":  "GitHub"
+                  },
+                  {
+                      "id":  "ai-1217-celskills",
+                      "kind":  "ai",
+                      "date":  "2026-12-17",
+                      "order":  2,
+                      "title":  "AIエージェントに形式検証つきでポリシーを書かせる「CEL Skills」（Google Open Source Blog）",
+                      "meta":  "Google Open Source Blog ／ 2026-12-16",
+                      "summary":  "KubernetesやIAMで使われる式言語CEL向けに、スキーマ接地CLI/MCP、SMTソルバーによる数学的な同値性証明器（cel-verifier）、4つのAgent Skillsを公開。単体テスト任せのリファクタ事故を防ぎます。",
+                      "url":  "https://opensource.googleblog.com/2026/12/announcing-cel-skills-empowering-ai-agents-to-author-test-debug-and-optimize-cel-expressions.html",
+                      "image":  "",
+                      "source_name":  "Google Open Source"
+                  },
+                  {
+                      "id":  "ai-1217-ontology",
+                      "kind":  "ai",
+                      "date":  "2026-12-17",
+                      "order":  3,
+                      "title":  "gogoymh/ontology-anything",
+                      "meta":  "GitHub ／ ★1,082 ／ Rust",
+                      "summary":  "テキスト・PDF・Office・画像・音声・動画など混在データを、全事実にファイル名・行番号などの出典（provenance）が付いた検証済みオントロジーへ変換するステートレスRustエンジン。オフライン抽出やHTTP/gRPCに対応。",
+                      "url":  "https://github.com/gogoymh/ontology-anything",
+                      "image":  "",
+                      "source_name":  "GitHub"
+                  },
+                  {
+                      "id":  "ai-1217-baku",
+                      "kind":  "ai",
+                      "date":  "2026-12-17",
+                      "order":  4,
+                      "title":  "anomalyco/baku",
+                      "meta":  "GitHub ／ ★916 ／ Rust",
+                      "summary":  "AIエージェント専用の常駐ヘッドレスBlender（Windows/macOS/Linux対応）。任意のPythonを実行させず、制限言語Psychoscript（JS系）でbpy APIを操作し、正確なスナップショット＆ロールバックとMCPを提供します。",
+                      "url":  "https://github.com/anomalyco/baku",
+                      "image":  "",
+                      "source_name":  "GitHub"
+                  },
+                  {
+                      "id":  "ai-1217-gembridge",
+                      "kind":  "ai",
+                      "date":  "2026-12-17",
+                      "order":  5,
+                      "title":  "mingzi206-gh/GemBridge",
+                      "meta":  "GitHub ／ ★677 ／ Python",
+                      "summary":  "ブラウザ版のGemini Web・Claude Web・Meta Museから、デスクトップアプリ不要でローカルのGitリポジトリをHTTPS経由（Remote MCP＋OAuth 2.1）で安全に操作できるブリッジ。自動スナップショット＆1クリック復元や日本語UI付き。",
+                      "url":  "https://github.com/mingzi206-gh/GemBridge",
+                      "image":  "",
+                      "source_name":  "GitHub"
+                  },
+                  {
+                      "id":  "ai-1217-pawn",
+                      "kind":  "ai",
+                      "date":  "2026-12-17",
+                      "order":  6,
+                      "title":  "d3xvn/pawn",
+                      "meta":  "GitHub ／ ★387 ／ Python",
+                      "summary":  "わずか0.94M（94万）パラメータで木探索も先読みも一切使わず、DeepMindの1万問チェスパズルで74.6%を正解する超小型Transformer。M4 Pro MacBook 1台・約10時間でゼロから学習でき、ブラウザ上で直接対戦できます。",
+                      "url":  "https://github.com/d3xvn/pawn",
+                      "image":  "",
+                      "source_name":  "GitHub"
+                  },
                   {
                       "id":  "oshi-1216-rupa-collab",
                       "kind":  "anime",
