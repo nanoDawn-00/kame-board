@@ -1,6 +1,38 @@
 {
-    "updatedAt":  "2026-12-17T08:06:31+09:00",
+    "updatedAt":  "2026-12-17T14:37:30+09:00",
     "items":  [
+                  {
+                      "id":  "oshi-1217-hina-haregi",
+                      "kind":  "anime",
+                      "date":  "2026-12-17",
+                      "order":  0,
+                      "favorite":  true,
+                      "matched_watch":  [
+                                            "蝶野雛"
+                                        ],
+                      "title":  "【アオのハコ】アクリルスタンド／蝶野雛 ～晴れ着～（JF限定・先行受注）",
+                      "meta":  "ジャンプCS（ムービック） ／ 2026年12月18日受注開始（2027年5月下旬お届け）",
+                      "summary":  "ジャンプフェスタ限定・先行の描き下ろし晴れ着ビジュアルを使用した蝶野雛のアクリルスタンド。2026年12月18日より集英社ジャンプキャラクターズストアにて受注開始です。",
+                      "url":  "https://jumpcs.shueisha.co.jp/shop/g/g4530430329830/",
+                      "image":  "images/oshi-1217-hina-haregi.jpg",
+                      "source_name":  "ジャンプCS"
+                  },
+                  {
+                      "id":  "oshi-1217-ume-gearbeat",
+                      "kind":  "anime",
+                      "date":  "2026-12-17",
+                      "order":  1,
+                      "favorite":  true,
+                      "matched_watch":  [
+                                            "花海佑芽"
+                                        ],
+                      "title":  "【学園アイドルマスター】ポップアップストア2026 ～Gearbeat Concerto～ ご利用案内公開",
+                      "meta":  "アイマス公式ショップ ／ 2026年12月24日〜2027年1月11日開催",
+                      "summary":  "スチームパンク衣装の公式アクリルスタンドや等身大パネル（花海佑芽含む全13種）を展開するポップアップストアのご利用案内が公開。秋葉原・仙台・名古屋・大阪・博多で開催されます。",
+                      "url":  "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/all/20261216.html",
+                      "image":  "images/oshi-1217-ume-gearbeat.jpg",
+                      "source_name":  "バンナム公式"
+                  },
                   {
                       "id":  "ai-1217-loops",
                       "kind":  "ai",
@@ -84,6 +116,30 @@
                       "url":  "https://github.com/d3xvn/pawn",
                       "image":  "",
                       "source_name":  "GitHub"
+                  },
+                  {
+                      "id":  "fig-543387",
+                      "kind":  "figure",
+                      "date":  "2026-12-17",
+                      "order":  0,
+                      "title":  "【咲-Saki-】バンプレスト「水着無双」シリーズ 新作シルエット公開",
+                      "meta":  "バンプレスト ／ 2027年1月中旬情報解禁",
+                      "summary":  "バンプレストの『咲-Saki-』水着無双シリーズの新作プライズフィギュアシルエットが公開。1月中旬に情報解禁予定です。",
+                      "url":  "https://figsoku.net/blog-entry-543387.html",
+                      "image":  "images/fig-543387.jpg",
+                      "source_name":  "fig速"
+                  },
+                  {
+                      "id":  "fig-543244",
+                      "kind":  "figure",
+                      "date":  "2026-12-17",
+                      "order":  1,
+                      "title":  "【デート・ア・ライブ】フリュー「崇宮澪」サマードレス プライズフィギュア",
+                      "meta":  "フリュー ／ 2027年5月頃より展開予定",
+                      "summary":  "フリューから『デート・ア・ライブ』崇宮澪のサマードレス姿プライズフィギュア彩色原型が公開。2027年5月頃より展開予定です。",
+                      "url":  "https://figsoku.net/blog-entry-543244.html",
+                      "image":  "images/fig-543244.jpg",
+                      "source_name":  "fig速"
                   },
                   {
                       "id":  "oshi-1216-rupa-collab",
