@@ -1,6 +1,86 @@
 {
-  "updatedAt": "2026-12-18T08:02:58+09:00",
+  "updatedAt": "2026-12-18T08:32:22+09:00",
   "items": [
+    {
+      "id": "oshi-1218-hina-amnibus",
+      "kind": "anime",
+      "date": "2026-12-18",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "蝶野雛"
+      ],
+      "title": "【アオのハコ】POP UP SHOP in AMNIBUS STORE -green- 開催決定（新規描き下ろし「待ち合わせver.」）",
+      "meta": "AMNIBUS STORE -green-（渋谷モディ 3F） ／ 2027年1月8日〜1月17日開催",
+      "summary": "12月17日発表。「ショッピング（待ち合わせ）」コンセプトの新規描き下ろしイラスト（蝶野雛含む）を使った先行販売グッズや購入特典が登場します。",
+      "url": "https://prtimes.com/main/html/rd/p/000009937.000016064.html",
+      "image": "images/oshi-1218-hina-amnibus.jpg",
+      "source_name": "PR TIMES"
+    },
+    {
+      "id": "oshi-1218-anaru-1kuji",
+      "kind": "anime",
+      "date": "2026-12-18",
+      "order": 1,
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ],
+      "title": "【生徒会にも穴はある！】一番くじ 生徒会にも穴はある！ 発売中",
+      "meta": "BANDAI SPIRITS ／ 2026年12月14日〜順次発売 ／ 1回700円（税込）",
+      "summary": "一番くじ公式ショップおよび一番くじONLINEにて販売中。ダブルチャンスキャンペーンは2027年3月末日まで実施されます。",
+      "url": "https://1kuji.com/products/seitokainoana",
+      "image": "images/oshi-1218-anaru-1kuji.jpg",
+      "source_name": "一番くじ倶楽部"
+    },
+    {
+      "id": "oshi-1218-anaru-vol14",
+      "kind": "anime",
+      "date": "2026-12-18",
+      "order": 2,
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ],
+      "title": "【生徒会にも穴はある！】原作コミックス最新第14巻 発売",
+      "meta": "講談社（むちまろ） ／ 2026年12月16日発売",
+      "summary": "原作コミックス『生徒会にも穴はある！』最新14巻が発売されました（TVアニメも放送中）。",
+      "url": "https://natalie.mu/comic/news/700797",
+      "image": "images/oshi-1218-anaru-vol14.jpg",
+      "source_name": "コミックナタリー"
+    },
+    {
+      "id": "oshi-1218-matosure-eeo",
+      "kind": "anime",
+      "date": "2026-12-18",
+      "order": 3,
+      "favorite": true,
+      "matched_watch": [
+        "魔都精兵のスレイブ"
+      ],
+      "title": "【魔都精兵のスレイブ2】eeoくじ（公式＆描き下ろしイラスト）販売中",
+      "meta": "eeo Store ／ 1回880円（税込） ／ S賞〜D賞・Wチャンス賞あり",
+      "summary": "TVアニメ『魔都精兵のスレイブ2』の公式＆描き下ろしイラストを使ったオンラインくじ。Wチャンス賞には羽前京香（描き下ろし）のアクリルアートボードが登場しています。",
+      "url": "https://eeo.today/store/101/products/detail/343945",
+      "image": "images/oshi-1218-matosure-eeo.jpg",
+      "source_name": "eeo Store"
+    },
+    {
+      "id": "oshi-1218-anaru-komaro",
+      "kind": "figure",
+      "date": "2026-12-18",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ],
+      "title": "【生徒会にも穴はある！】ベルファイン「陸奥こまろ 逆バニーVer.」1/5スケールフィギュア",
+      "meta": "ベルファイン ／ 2026年12月発送予定 ／ 26,950円（税込）",
+      "summary": "TVアニメ『生徒会にも穴はある！』より、逆バニー姿の陸奥こまろを1/5スケールで立体化。照れ顔に加えて差し替え用の「鼻血顔」パーツも付属します。",
+      "url": "https://shop.bellfine.co.jp/view/item/000000000676",
+      "image": "images/oshi-1218-anaru-komaro.jpg",
+      "source_name": "ベルファイン"
+    },
     {
       "id": "ai-1218-opencode",
       "kind": "ai",
