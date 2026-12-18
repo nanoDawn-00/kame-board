@@ -1,6 +1,102 @@
 {
-  "updatedAt": "2026-12-18T08:32:22+09:00",
+  "updatedAt": "2026-12-19T08:02:10+09:00",
   "items": [
+    {
+      "id": "ai-1219-helium",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 0,
+      "title": "Google DeepMind「Gemini Helium」発表：出力トークン40%超削減の高速・省コストモデル",
+      "meta": "Google Blog ／ 2026-12-18",
+      "summary": "高負荷・高速処理向けに最適化された最新モデル。Gemini Hydrogen比で出力トークンを40%以上減らしつつトップクラスの知能を維持し、ライブコーディング費用を最大30%削減。Gemini APIやAI Studioで利用可能です。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "image": "images/ai-1219-helium.png",
+      "source_name": "Google Blog"
+    },
+    {
+      "id": "ai-1219-conjectures",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 1,
+      "title": "Anthropic「Claude Conjectures」公開：AIが見つけた生物学の発見候補カタログ＆1億ドル助成",
+      "meta": "Anthropic ／ 2026-12-17",
+      "summary": "分子生物学チームがClaudeエージェント群と公開ゲノムデータを解析し、数万件の候補から人間が精査した数百件の「根拠つき仮説（Conjectures）」を無償公開。検証実験向けに最大1億ドルの研究助成も開始しました。",
+      "url": "https://www.anthropic.com/conjectures",
+      "image": "images/ai-1219-conjectures.jpg",
+      "source_name": "Anthropic"
+    },
+    {
+      "id": "ai-1219-rattle",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 2,
+      "title": "anthropics/rattle",
+      "meta": "GitHub ／ ★7,259 ／ Rust",
+      "summary": "Anthropicが公開したRust風の依存型言語（研究プレビュー）。LLMがコードを書く時代に向け、関数契約と証明支援系AnTTによりx86バイナリのバイト列まで形式検証でき、高速な増分ビルド（100ms未満目標）を掲げます。",
+      "url": "https://github.com/anthropics/rattle",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1219-gcpu",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 3,
+      "title": "Generated-Computers/GCPU",
+      "meta": "GitHub ／ ★336 ／ Python",
+      "summary": "「GPUの中だけで動くAIエージェント用OS」（Apache-2.0）。モデル・エージェント・サンドボックスを同一GPU内に閉じ込め、ホストRAMに平文を出さず1,000回の隔離ツール実行をbwrapの130倍速い0.72秒で処理します。",
+      "url": "https://github.com/Generated-Computers/GCPU",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1219-divemakeup",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 4,
+      "title": "web-casa/divemakeup",
+      "meta": "GitHub ／ ★740 ／ Go",
+      "summary": "Go＋ネイティブGPU製の軽量（約30MB）なOpenAI Skydiveオープンソース代替。macOS 14+・Windows・Linux対応で、音声会話・画面注釈・デフォルト読み取り専用保護・BYOK（Qwen/Gemini Live/OpenAI/Ollama）＆MCPに対応。",
+      "url": "https://github.com/web-casa/divemakeup",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1219-a7s-builder",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 5,
+      "title": "A7s-AI/a7s-builder",
+      "meta": "GitHub ／ ★597 ／ TypeScript",
+      "summary": "Cloudflare Workers・D1・R2・決済・分析まで本番アプリを一気通貫で作るエージェント向けフルスタック基盤（MIT）。Codex・Orca・Claude Code・Antigravityにstart.mdを読ませるだけでローカル検証から構築できます。",
+      "url": "https://github.com/A7s-AI/a7s-builder",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1219-agent-book",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 6,
+      "title": "O2eg/prompt-and-agent-engineering",
+      "meta": "GitHub ／ ★1,010 ／ Python",
+      "summary": "プロンプト評価から仕様駆動、クロスエージェントによる独立レビュー、偽陽性を防ぐ受入テスト設計までまとめた実践的エージェント開発教科書＆スキル集。他エージェントへの引き継ぎプロトコルなど現場の知見が豊富です。",
+      "url": "https://github.com/O2eg/prompt-and-agent-engineering",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1219-llm-codex",
+      "kind": "ai",
+      "date": "2026-12-19",
+      "order": 7,
+      "title": "Simon Willison：llm-openai-via-codex 0.1a1（CodexサブスクでCLIからOpenAIモデルを使う）",
+      "meta": "Simon Willison's Weblog ／ 2026-12-18",
+      "summary": "人気CLIツールllmのプラグイン更新。API従量課金ではなく既存のOpenAI Codex / ChatGPTサブスクリプションの認証セッションを使って、コマンドラインから各モデルを呼び出せるようにした実用プラグインです。",
+      "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+      "image": "",
+      "source_name": "Simon Willison"
+    },
     {
       "id": "oshi-1218-hina-amnibus",
       "kind": "anime",
