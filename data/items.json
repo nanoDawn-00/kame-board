@@ -1,6 +1,54 @@
 {
-  "updatedAt": "2026-12-19T08:02:10+09:00",
+  "updatedAt": "2026-12-19T08:31:39+09:00",
   "items": [
+    {
+      "id": "oshi-1219-hina-joshikai",
+      "kind": "anime",
+      "date": "2026-12-19",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "蝶野雛"
+      ],
+      "title": "【アオのハコ】描き下ろし「女子会ver.」等身大タペストリーなどグッズ7種 受注開始（AMNIBUS）",
+      "meta": "AMNIBUS ／ 事前受注 2026年12月16日〜12月20日（事後 12月21日〜1月20日）",
+      "summary": "鹿野千夏・蝶野雛の新規描き下ろし「女子会ver.」（フォーマル衣装等）を使用した等身大タペストリーや特大アクリルスタンドなど7種が登場しました。",
+      "url": "https://prtimes.com/main/html/rd/p/000009974.000016064.html",
+      "image": "images/oshi-1219-hina-joshikai.jpg",
+      "source_name": "PR TIMES"
+    },
+    {
+      "id": "oshi-1219-ume-1kuji",
+      "kind": "anime",
+      "date": "2026-12-19",
+      "order": 1,
+      "favorite": true,
+      "matched_watch": [
+        "花海佑芽"
+      ],
+      "title": "【学園アイドルマスター】一番くじ Part7（D賞「きららいずマスコット」花海佑芽ほか）発売中",
+      "meta": "BANDAI SPIRITS ／ 2026年12月12日〜順次発売 ／ 1回850円（税込）",
+      "summary": "D賞「きららいずマスコット」（約9cm・選べる全3種）に花海佑芽がラインナップ。E賞「描きおろし ミニのぼりスタンド」など全13種対応の賞品も展開されています。",
+      "url": "https://1kuji.com/products/gkmas07",
+      "image": "images/oshi-1219-ume-1kuji.jpg",
+      "source_name": "一番くじ倶楽部"
+    },
+    {
+      "id": "oshi-1219-anaru-popup",
+      "kind": "anime",
+      "date": "2026-12-19",
+      "order": 2,
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ],
+      "title": "【生徒会にも穴はある！】POP UP SHOP in ボークス秋葉原・大阪（〜12月20日まで開催中）",
+      "meta": "ペンギンパレード ／ 2026年12月5日〜12月20日開催",
+      "summary": "むちまろ先生の新規描き下ろしイラストを使用した新商品を発売中。関連商品2,000円（税込）購入ごとに特典ポストカード（ランダム1枚）が配布されます。",
+      "url": "https://www.penguin.bz/202612/nama-anaru/event.html",
+      "image": "",
+      "source_name": "ペンギンパレード"
+    },
     {
       "id": "ai-1219-helium",
       "kind": "ai",
@@ -96,6 +144,18 @@
       "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
       "image": "",
       "source_name": "Simon Willison"
+    },
+    {
+      "id": "fig-543932",
+      "kind": "figure",
+      "date": "2026-12-19",
+      "order": 0,
+      "title": "【ToLOVEる】XStellar ララ / モモ / 古手川唯 / 結城美柑 / 金色の闇",
+      "meta": "セガ ／ 2027年夏頃登場予定",
+      "summary": "セガのXStellarシリーズより『To LOVEる』ヒロイン5人のプライズフィギュア彩色原型が一挙公開。2027年夏頃に続々登場予定です。",
+      "url": "https://figsoku.net/blog-entry-543932.html",
+      "image": "images/fig-543932.jpg",
+      "source_name": "fig速"
     },
     {
       "id": "oshi-1218-hina-amnibus",
