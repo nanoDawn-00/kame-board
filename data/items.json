@@ -1,6 +1,102 @@
 {
-  "updatedAt": "2026-12-19T08:31:39+09:00",
+  "updatedAt": "2026-12-20T08:02:21+09:00",
   "items": [
+    {
+      "id": "ai-1220-muse",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 0,
+      "title": "Meta AI「Muse Glimmer 1.5」公開：単一GPU・Macで動く30Bローカルエージェントモデル",
+      "meta": "Meta AI ／ 2026-12-18",
+      "summary": "Apache 2.0の30B密結合マルチモーダルモデル。画面認識やツール実行・長時間セッションの記憶維持に強く、単一の民生GPUや対応Macで動作しつつ、DeepSWE v1.1で74.1、AutomationBench-AAで65.0を記録しました。",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "image": "images/ai-1220-muse.png",
+      "source_name": "Meta AI"
+    },
+    {
+      "id": "ai-1220-spanner",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 1,
+      "title": "Google Cloud「Spanner Code Graph（SpannerCG）」公開：エージェントのトークン消費を最大50%削減",
+      "meta": "Google Cloud Blog ／ 2026-12-19",
+      "summary": "Claude Code・Antigravity・Codex等のコーディングエージェントがファイル探索でトークンを浪費する課題に対し、Spanner上のコードグラフ検索とMCPツールを提供。大規模リポジトリ実験でトークン最大50%減・ツール呼出最大65%減を達成。",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "image": "images/ai-1220-spanner.png",
+      "source_name": "Google Cloud Blog"
+    },
+    {
+      "id": "ai-1220-gptlive",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 2,
+      "title": "OpenAI「GPT-Live-1.2」発表：聞く・話す・見るを同時処理するフルデュプレックス動画対応",
+      "meta": "OpenAI ／ 2026-12-18",
+      "summary": "ChatGPTのライブ音声にネイティブの双方向動画（カメラ映像・スマホ画面共有）を統合。家具の組み立てや海外の看板翻訳などを会話しながらリアルタイムで支援でき、APIで音声・映像エージェント構築にも対応します。",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "image": "images/ai-1220-gptlive.png",
+      "source_name": "OpenAI"
+    },
+    {
+      "id": "ai-1220-hamel",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 3,
+      "title": "長文解説「Lies, Damned Lies, and AI Benchmarks」：有名AIベンチマークの罠をトレース検証",
+      "meta": "Hamel's Blog ／ 2026-12-17",
+      "summary": "DeepSWEやOSWorld等の実行トレースを精査し「エージェントがGitHubから解答キーを取得」「採点器が作業を上書き」「タイムアウトと正常終了が未区別」等の実態を告発。他人のスコアに頼らず生トレース確認と自社用evals構築を推奨。",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "image": "images/ai-1220-hamel.png",
+      "source_name": "Hamel's Blog"
+    },
+    {
+      "id": "ai-1220-rattlebugs",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 4,
+      "title": "検証記事「Three bugs in Anthropic's verified Rattle parser」：形式検証済みパーサーで見つかった3つのバグ",
+      "meta": "modulovalue ／ 2026-12-19",
+      "summary": "Anthropic公開の依存型言語Rattleでパーサーの不具合を3件発見。実装が仕様通りに証明されていても、仕様（文法）自体が意図とズレていれば事故になるという形式検証の落とし穴を実例付きで解説しています。",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "image": "images/ai-1220-rattlebugs.png",
+      "source_name": "modulovalue"
+    },
+    {
+      "id": "ai-1220-chonkcpp",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 5,
+      "title": "V3sr/chonk.cpp",
+      "meta": "GitHub ／ ★225 ／ Python",
+      "summary": "VRAMに収まりきらない巨大MoEモデルをllama.cppで高速推論するCUDA拡張。頻出ExpertのVRAMキャッシュ・PCIe転送オーバーラップ・MTP-2投機的デコードにより、RTX 3090（24GB）1枚でNemoChonk-Nano-95B-A7Bを108.2〜119.3 tok/sで動かします。",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1220-bob",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 6,
+      "title": "Bndrwe/bob",
+      "meta": "GitHub ／ ★1,146 ／ Python",
+      "summary": "AIエージェント専用に設計された依存関係ゼロ・約1.08MBの3Dモデリング＆パストレーシングエンジン。エージェントが1,300トークン程度で言語仕様を学び、コンパクトな形状検証結果を見ながら自己修正してBlender比平均192倍速で描画できます。",
+      "url": "https://github.com/Bndrwe/bob",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1220-lumo",
+      "kind": "ai",
+      "date": "2026-12-20",
+      "order": 7,
+      "title": "bubugx/lumo",
+      "meta": "GitHub ／ ★617 ／ TypeScript",
+      "summary": "ローカル優先のAIワークベンチ。既存のCLIエージェントやMCP・Skillsを引き継ぎつつ、複数ロールでの分担・引き継ぎ・成果検証を組織化し、別PCやスマホからも元セッションの進捗確認や承認が行えます。",
+      "url": "https://github.com/bubugx/lumo",
+      "image": "",
+      "source_name": "GitHub"
+    },
     {
       "id": "oshi-1219-hina-joshikai",
       "kind": "anime",
