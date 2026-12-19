@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-20T08:02:21+09:00",
+  "updatedAt": "2026-12-20T08:31:40+09:00",
   "items": [
+    {
+      "id": "oshi-1220-hina-round1",
+      "kind": "anime",
+      "date": "2026-12-20",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "蝶野雛"
+      ],
+      "title": "【アオのハコ】ROUND1 コラボキャンペーン開始（コラボプライズ・ノベルティ・ドリンクほか）",
+      "meta": "ラウンドワン ／ 2026年12月19日〜2027年2月21日開催",
+      "summary": "全国ラウンドワンにて12月19日10時より開催中。描き下ろしイラスト（蝶野雛含む）を使ったクレーンゲーム用コラボプライズ、カプセルトイ、コラボフード・ドリンク、ノベルティ等が展開されています。",
+      "url": "https://collabo-cafe.com/events/collabo/aonohako-shop-tieup-round1-2026-2027/",
+      "image": "images/oshi-1220-hina-round1.jpg",
+      "source_name": "コラボカフェ"
+    },
+    {
+      "id": "oshi-1220-hina-ep36",
+      "kind": "anime",
+      "date": "2026-12-20",
+      "order": 1,
+      "favorite": true,
+      "matched_watch": [
+        "蝶野雛"
+      ],
+      "title": "【アオのハコ】TVアニメ Season2 #11「時間が経てば」本日12月20日 16:30〜放送（雛回）",
+      "meta": "TBSテレビ ／ 2026年12月20日（日）16:30〜放送",
+      "summary": "大喜と千夏の関係を知り、自分の気持ちに区切りをつけられない現実に直面する蝶野雛が、前へ進むために菖蒲へ相談するエピソードが本日夕方放送です。",
+      "url": "https://www.tbs.co.jp/tv/20261220_CA31.html",
+      "image": "",
+      "source_name": "TBSテレビ"
+    },
     {
       "id": "ai-1220-muse",
       "kind": "ai",
@@ -96,6 +128,18 @@
       "url": "https://github.com/bubugx/lumo",
       "image": "",
       "source_name": "GitHub"
+    },
+    {
+      "id": "fig-544089",
+      "kind": "figure",
+      "date": "2026-12-20",
+      "order": 0,
+      "title": "【ToLOVEる】にゃーるずこれくしょん 金色の闇 おすわりver. / ティアーユ・ルナティーク",
+      "meta": "バンプレスト ／ 2027年3月登場予定",
+      "summary": "『To LOVEる』より「金色の闇 おすわりver.」と「ティアーユ・ルナティーク」のにゃーるずこれくしょんプライズフィギュア彩色原型が公開されました。",
+      "url": "https://figsoku.net/blog-entry-544089.html",
+      "image": "images/fig-544089.jpg",
+      "source_name": "fig速"
     },
     {
       "id": "oshi-1219-hina-joshikai",
