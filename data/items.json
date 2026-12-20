@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-21T08:02:18+09:00",
+  "updatedAt": "2026-12-21T08:31:35+09:00",
   "items": [
+    {
+      "id": "fig-544154",
+      "kind": "figure",
+      "date": "2026-12-21",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ],
+      "title": "【生徒会にも穴はある！】ファット・カンパニー「古都吹寿子」スケールフィギュア化決定",
+      "meta": "ファット・カンパニー ／ 制作進行中",
+      "summary": "『生徒会にも穴はある！』より、ファット・カンパニーから古都吹寿子のスケールフィギュア化が決定しました（制作進行中）。",
+      "url": "https://figsoku.net/blog-entry-544154.html",
+      "image": "images/fig-544154.jpg",
+      "source_name": "fig速"
+    },
+    {
+      "id": "oshi-1221-ume-nemurasetai",
+      "kind": "figure",
+      "date": "2026-12-21",
+      "order": 1,
+      "favorite": true,
+      "matched_watch": [
+        "花海佑芽"
+      ],
+      "title": "【学園アイドルマスター】ガシャポン「ねむらせ隊」（花海佑芽ほか全4種）12月第4週発売",
+      "meta": "バンダイ（ガシャポン） ／ 2026年12月第4週発売 ／ 1回500円（税込）",
+      "summary": "『学園アイドルマスター』のアイドルたちが眠っている姿のミニフィギュア「ねむらせ隊」に初登場。ラインナップは倉本千奈・篠澤広・秦谷美鈴・花海佑芽の全4種です。",
+      "url": "https://www.inside-games.jp/article/2026/12/20/193031.html",
+      "image": "images/oshi-1221-ume-nemurasetai.jpg",
+      "source_name": "インサイド"
+    },
     {
       "id": "ai-1221-safeguards",
       "kind": "ai",
