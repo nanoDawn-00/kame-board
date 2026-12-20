@@ -1,6 +1,102 @@
 {
-  "updatedAt": "2026-12-20T08:31:40+09:00",
+  "updatedAt": "2026-12-21T08:02:18+09:00",
   "items": [
+    {
+      "id": "ai-1221-safeguards",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 0,
+      "title": "Anthropic「AI研究のセーフガード拡大」発表：次期OpusでLLM事前学習研究をブロックへ",
+      "meta": "Anthropic ／ 2026-12-18",
+      "summary": "共同創業者Sam McCandlishが次期Opusモデルで一般ユーザーによるLLM事前学習（データ・トークナイザ・設計等）研究をブロックし、LLM開発能力の伸びを抑えると発表（社内モデルは非制限）。開発者から強い反発を呼び議論が沸騰しています。",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "image": "images/ai-1221-safeguards.jpg",
+      "source_name": "Anthropic"
+    },
+    {
+      "id": "ai-1221-mitnc",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 1,
+      "title": "the-shop/mitnc",
+      "meta": "GitHub ／ ★11,860 ／ License",
+      "summary": "Anthropic以外の全員にMIT相当の自由を認めつつ、Anthropic社と関連クローラ・学習パイプラインのみ明示的に除外する「MIT + NO CLAUDE License（MITNC-1.0）」。公開研究制限への抗議として公開直後に1万スターを突破しました。",
+      "url": "https://github.com/the-shop/mitnc",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1221-geohot",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 2,
+      "title": "George Hotz「It's already too late」：ハシゴを外す規制論への反論とAI経済観",
+      "meta": "geohot's blog ／ 2026-12-20",
+      "summary": "「公開研究は危険だが社内は制限しない」構図を「後からハシゴを外す行為」と痛烈に批判。一方で自身の確定申告の重大ミスをChatGPTが5件見抜いた実体験を挙げ、デジタル作業のコストがゼロに近づく現実を論じています。",
+      "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+      "image": "",
+      "source_name": "geohot's blog"
+    },
+    {
+      "id": "ai-1221-pretrain-index",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 3,
+      "title": "Sudhendra/pretrain-index",
+      "meta": "GitHub ／ ★737 ／ TypeScript",
+      "summary": "354件の事前学習手法スペック・1,450本の関係エッジ・24フロンティアラボ構成・1,104件の一次出典を検証済みで収めたMarkdown知識ベース＆軽量グラフ。根拠の強さをT1〜T5で明示し、REST APIとリモートMCPを提供します。",
+      "url": "https://github.com/Sudhendra/pretrain-index",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1221-claudeproxy",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 4,
+      "title": "Claude Code「self-hosted Agent Proxy」ベータ公開：認証情報を渡さず社内APIを利用",
+      "meta": "Anthropic Changelog ／ 2026-12-18",
+      "summary": "セルフホストランナー上で動くClaude Codeセッションに、社内APIキーや資格情報を一切渡すことなく社内ツールやAPIを安全に呼び出させるLinux向けプロキシプログラムのベータ版が公開されました。",
+      "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+      "image": "images/ai-1221-claudeproxy.png",
+      "source_name": "Claude Changelog"
+    },
+    {
+      "id": "ai-1221-chrysalis",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 5,
+      "title": "Google Developers Blog「自己進化AI（RSI）の実践：企業の6つの活用パターン」",
+      "meta": "Google Developers Blog ／ 2026-12-18",
+      "summary": "Project Chrysalis第2弾。実行エージェントと改善提案ループを分離しオフライン検証に通った変更だけ昇格させるガバナンス設計を軸に、ハーネス進化・システム最適化・自律レッドチーミング等6領域での実例を解説しています。",
+      "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+      "image": "images/ai-1221-chrysalis.png",
+      "source_name": "Google Developers"
+    },
+    {
+      "id": "ai-1221-maiyulao-cad",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 6,
+      "title": "daugf2527/maiyulao-cad",
+      "meta": "GitHub ／ ★628 ／ Rust",
+      "summary": "AutoCAD不要・約21MB（MIT）・完全ローカル動作のCADエンジン＆MCP。AIがスクリーンショット推測ではなくDWG/DXFの幾何形状・レイヤー・数値を直接読み、数量拾い・寸法偽装チェック・実DWG生成を行えます。",
+      "url": "https://github.com/daugf2527/maiyulao-cad",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1221-rustyard",
+      "kind": "ai",
+      "date": "2026-12-21",
+      "order": 7,
+      "title": "rustyardorg/rustyard",
+      "meta": "GitHub ／ ★890 ／ Rust",
+      "summary": "Rust製アプリの無料オープンソースアプリストア＆パッケージマネージャ（MIT）。VS Codeやgrep等を入力するとZedやripgrep等の代替候補と互換性の差を提示し、チェックサム検証付きで導入でき、MCPサーバーも備えます。",
+      "url": "https://github.com/rustyardorg/rustyard",
+      "image": "",
+      "source_name": "GitHub"
+    },
     {
       "id": "oshi-1220-hina-round1",
       "kind": "anime",
