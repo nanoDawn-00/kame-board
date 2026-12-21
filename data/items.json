@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-22T08:02:11+09:00",
+  "updatedAt": "2026-12-22T08:31:59+09:00",
   "items": [
+    {
+      "id": "oshi-1222-ume-hr",
+      "kind": "anime",
+      "date": "2026-12-22",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "花海佑芽"
+      ],
+      "title": "【学園アイドルマスター】初星フェス「ガラクタロード」vol.8（SSR【ガラクタロード】花海 佑芽）12/26〜開催発表",
+      "meta": "アイドルマスター公式 ／ 2026年12月26日（土）〜ガシャ開催（SSR出現率1.5倍）",
+      "summary": "12月21日の生配信「初星学園HR」にて、初星フェス限定SSR『【ガラクタロード】花海 佑芽』＆藤田ことねガシャ（12/26開始）が発表されました。",
+      "url": "https://idolmaster-official.jp/news/01_20507",
+      "image": "images/oshi-1222-ume-hr.jpg",
+      "source_name": "アイマス公式"
+    },
+    {
+      "id": "oshi-1222-anaru-abema",
+      "kind": "anime",
+      "date": "2026-12-22",
+      "order": 1,
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ],
+      "title": "【生徒会にも穴はある！】ABEMA 第1話〜第10話 無料一挙放送（本日12/22 10:00〜＆放送後1週間無料）",
+      "meta": "ABEMA ／ 2026年12月22日（火）10:00〜15:00（放送後1週間無料）",
+      "summary": "TVアニメ『生徒会にも穴はある！』第1話〜第10話の無料一挙放送が本日10時よりABEMAアニメチャンネルで実施（放送後1週間無料視聴可能）。",
+      "url": "https://nama-anaru.com/news/?article_id=71939",
+      "image": "images/oshi-1222-anaru-abema.jpg",
+      "source_name": "アニメ公式"
+    },
     {
       "id": "ai-1222-claude56",
       "kind": "ai",
@@ -96,6 +128,42 @@
       "url": "https://github.com/ndragun92/gamedev-craft",
       "image": "",
       "source_name": "GitHub"
+    },
+    {
+      "id": "fig-544334",
+      "kind": "figure",
+      "date": "2026-12-22",
+      "order": 0,
+      "title": "【初音ミク】AMP+シリーズ 雪ミク 2019ver.",
+      "meta": "タイトー ／ 彩色原型公開",
+      "summary": "おにねこさん描き下ろし「北海道の雪をイメージした『プリンセス』」テーマのドレス姿を、タイトーAMP+シリーズで立体化（彩色原型公開）。",
+      "url": "https://figsoku.net/blog-entry-544334.html",
+      "image": "images/fig-544334.jpg",
+      "source_name": "fig速"
+    },
+    {
+      "id": "fig-544311",
+      "kind": "figure",
+      "date": "2026-12-22",
+      "order": 1,
+      "title": "【初音ミク】AMP+シリーズ 雪ミク 2018ver.",
+      "meta": "タイトー ／ 彩色原型公開",
+      "summary": "オサムさん描き下ろし・タンチョウヅルをモチーフとした巫女装束を、タイトーAMP+シリーズで立体化（彩色原型公開）。",
+      "url": "https://figsoku.net/blog-entry-544311.html",
+      "image": "images/fig-544311.jpg",
+      "source_name": "fig速"
+    },
+    {
+      "id": "fig-544220",
+      "kind": "figure",
+      "date": "2026-12-22",
+      "order": 2,
+      "title": "【涼宮ハルヒの憂鬱】バンプレスト Figure -Haruhi Suzumiya- / -Yuki Nagato-",
+      "meta": "バンプレスト ／ 2026年12月22日登場予定",
+      "summary": "『涼宮ハルヒの憂鬱』より涼宮ハルヒと長門有希のプライズフィギュア彩色原型が公開。本日12月22日より順次登場予定です。",
+      "url": "https://figsoku.net/blog-entry-544220.html",
+      "image": "images/fig-544220.jpg",
+      "source_name": "fig速"
     },
     {
       "id": "fig-544154",
