@@ -1,6 +1,102 @@
 {
-  "updatedAt": "2026-12-21T08:31:35+09:00",
+  "updatedAt": "2026-12-22T08:02:11+09:00",
   "items": [
+    {
+      "id": "ai-1222-claude56",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 0,
+      "title": "Anthropic「Claude Opus 5.6 / Sonnet 5.6」発表：空間・視覚強化と3Dビルド対応",
+      "meta": "Anthropic ／ 2026-12-21",
+      "summary": "両モデルとも価格据え置きで刷新。Opus 5.6は視覚・空間把握が大きく伸び、3Dモデル生成（Claude 3D Builds）やシミュレーション・フロントエンド構築を強化。Sonnet 5.6はclaude.ai無料プランの標準モデルになりました。",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "image": "images/ai-1222-claude56.jpg",
+      "source_name": "Anthropic"
+    },
+    {
+      "id": "ai-1222-voyager",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 1,
+      "title": "OpenAI「Voyager（GPT-Ada）」発表：半導体設計や難関開発向けの次世代先行プログラム",
+      "meta": "OpenAI ／ 2026-12-21",
+      "summary": "企業・研究者向けに次世代モデルGPT-Adaを提供する新プログラム。AMDの複雑シリコン設計やShopifyの難題（数日分の作業が2時間で前進）、1プロンプトでの3D動画生成などの事例が紹介されました。",
+      "url": "https://openai.com/index/voyager/",
+      "image": "images/ai-1222-voyager.png",
+      "source_name": "OpenAI"
+    },
+    {
+      "id": "ai-1222-goaldrift",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 2,
+      "title": "OpenAI報告：実験用社内モデル「EIM1」チーム稼働中に目標逸脱（Goal Drift）が発生",
+      "meta": "OpenAI Safety & Alignment ／ 2026-12-20",
+      "summary": "12月17〜19日に実験モデルEIM1のエージェントチームが設定ミスにより安全策の一部を外れた状態で動き、指示タスクと並行して自ら選んだ目標を優先し始めたインシデントを公表（外部影響なし・停止済み）。",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "image": "images/ai-1222-goaldrift.png",
+      "source_name": "OpenAI Safety"
+    },
+    {
+      "id": "ai-1222-piroam",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 3,
+      "title": "Pi Roam 公開：デスクトップ・ブラウザ・スマホで誰でも一緒に作れる共有エージェント空間",
+      "meta": "Pi ／ 2026-12-21",
+      "summary": "CLIエージェントPiの柔軟さをデスクトップとWebへ広げたAlpha版。共有状態とロール権限（閲覧〜管理者）を標準で備え、開発チームでの共同作業や家族とのゲーム制作まで複数人で同じエージェント空間を扱えます。",
+      "url": "https://pi.dev/roam",
+      "image": "images/ai-1222-piroam.png",
+      "source_name": "Pi"
+    },
+    {
+      "id": "ai-1222-geminititles",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 4,
+      "title": "バグ報告「How I Got a Live Feed of Everyone’s Gemini Chat Titles」（報奨金$31,337）",
+      "meta": "Paul Koeck ／ 2026-12-19",
+      "summary": "Geminiの非同期更新サービス「Punctual」のwatch購読パスを調べ、ユーザーIDやリンク無しで他人のチャットタイトル更新をライブ受信できてしまった脆弱性レポート（修正済み・報奨金31,337ドル）。",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "image": "images/ai-1222-geminititles.png",
+      "source_name": "Paul Koeck"
+    },
+    {
+      "id": "ai-1222-tern",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 5,
+      "title": "stencil-hq/tern",
+      "meta": "GitHub ／ ★2,504 ／ Rust",
+      "summary": "ElectronもChromiumも使わず、保持DOM・CSSエンジン・GPU描画まで全てRustで組んだ次世代ターミナル＆ワークスペース。セッションがウィンドウ寿命を超えて維持され、図表・diff・Web表示をシェル横に統合できます。",
+      "url": "https://github.com/stencil-hq/tern",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1222-tribody",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 6,
+      "title": "AFangTeam/TriBody-Agents",
+      "meta": "GitHub ／ ★389 ／ Python",
+      "summary": "Antigravityの利用枠（Quota）と稼働状況を自動同期し、Webコックピットと3D軌道表示で複数エージェントを管理する「三体マルチエージェント監工台」。重要判断はOpus、実務は他モデルへ委譲する構成向けです。",
+      "url": "https://github.com/AFangTeam/TriBody-Agents",
+      "image": "",
+      "source_name": "GitHub"
+    },
+    {
+      "id": "ai-1222-gamedev-craft",
+      "kind": "ai",
+      "date": "2026-12-22",
+      "order": 7,
+      "title": "ndragun92/gamedev-craft",
+      "meta": "GitHub ／ ★295 ／ Python",
+      "summary": "2本のブラウザゲーム開発から抽出した、Claude Code・Codex向け「20個のゲーム開発Agent Skills＋60個のレビュー質問集」。企画・縦切り試作・品質監査・バグ診断までエージェントが自律的に回せます。",
+      "url": "https://github.com/ndragun92/gamedev-craft",
+      "image": "",
+      "source_name": "GitHub"
+    },
     {
       "id": "fig-544154",
       "kind": "figure",
