@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-22T18:21:29+09:00",
+  "updatedAt": "2026-12-23T08:32:08+09:00",
   "items": [
+    {
+      "id": "oshi-1223-anaru-bd1",
+      "kind": "anime",
+      "date": "2026-12-23",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ],
+      "title": "【生徒会にも穴はある！】TVアニメ Blu-ray＆DVD 第1巻 本日12月23日（水）発売",
+      "meta": "アニプレックス ／ 2026年12月23日発売 ／ 抱き枕カバー付き特装版 20,900円（税込）",
+      "summary": "本日12月23日発売。むちまろ描き下ろし古都吹寿子抱き枕カバー付き特装版のほか、完全生産限定版に特典CD（ASMRボイスドラマ等）や記念イベント抽選券などが封入されています。",
+      "url": "https://nama-anaru.com/bddvd/",
+      "image": "images/oshi-1223-anaru-bd1.jpg",
+      "source_name": "アニメ公式"
+    },
+    {
+      "id": "oshi-1223-rupa-nendo",
+      "kind": "figure",
+      "date": "2026-12-23",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "ルパ"
+      ],
+      "title": "【ガールズバンドクライ】ねんどろいど ルパ（基本予約受付 ～12月23日）",
+      "meta": "グッドスマイルアーツ上海 ／ 2027年7月販売 ／ 7,500円（税込）",
+      "summary": "基本予約受付期間が本日2026年12月23日（水）まで（以降は準備数なくなり次第終了）。表情パーツ3種に加え「ベース」「缶ビール」「缶ビール6本セット」が付属します。",
+      "url": "https://www.geestore.com/detail/id/00000150275",
+      "image": "images/oshi-1223-rupa-nendo.jpg",
+      "source_name": "ジーストア"
+    },
     {
       "id": "oshi-1222-ume-hr",
       "kind": "anime",
