@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>亀の情報ボード</title>
-  <meta name="description" content="毎朝のAI開発ネタ＆美少女プライズフィギュア新作まとめ">
+  <meta name="description" content="毎朝の推しウォッチ＆美少女プライズフィギュア新作まとめ">
   <meta name="theme-color" content="#f6f7f9" id="theme-color-meta">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -911,7 +911,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
           </svg>
-          <input class="search-input" id="search-input" type="search" placeholder="作品名・AIツール・キーワードで絞り込み..." autocomplete="off">
+          <input class="search-input" id="search-input" type="search" placeholder="作品名・キャラ・メーカーで絞り込み..." autocomplete="off">
           <button class="search-clear" id="search-clear" type="button" aria-label="検索クリア">×</button>
         </div>
       </div>
@@ -919,8 +919,8 @@
       <nav class="tabs" role="tablist" aria-label="カテゴリ">
         <button class="tab active" data-tab="all" role="tab" aria-selected="true">すべて <span class="tab-count" id="count-all">0</span></button>
         <button class="tab" data-tab="oshi" role="tab" aria-selected="false">✨推し <span class="tab-count" id="count-oshi">0</span></button>
-        <button class="tab" data-tab="ai" role="tab" aria-selected="false">AI <span class="tab-count" id="count-ai">0</span></button>
         <button class="tab" data-tab="figure" role="tab" aria-selected="false">フィギュア <span class="tab-count" id="count-figure">0</span></button>
+        <button class="tab" data-tab="anime" role="tab" aria-selected="false">アニメ・他 <span class="tab-count" id="count-anime">0</span></button>
         <button class="tab" data-tab="saved" role="tab" aria-selected="false">★保存 <span class="tab-count" id="count-saved">0</span></button>
       </nav>
     </div>
@@ -934,7 +934,7 @@
     <div id="feed">
       <div class="state-box">読み込み中...</div>
     </div>
-    <footer class="footer">アイデア亀の毎朝まとめ（AI 8:00 ／ プライズ 8:30）</footer>
+    <footer class="footer">アイデア亀の毎朝まとめ（プライズ＆推し 8:30）</footer>
   </main>
 
   <button class="to-top" id="to-top" type="button" aria-label="先頭へ戻る">
@@ -1191,13 +1191,13 @@
 
       function updateCounts() {
         const oshiCount = allItems.filter(isOshiItem).length;
-        const aiCount = allItems.filter(function (i) { return i.kind === 'ai'; }).length;
         const figCount = allItems.filter(function (i) { return i.kind === 'figure'; }).length;
+        const animeCount = allItems.filter(function (i) { return i.kind === 'anime'; }).length;
         const savedCount = allItems.filter(function (i) { return savedIds.has(i.id); }).length;
         document.getElementById('count-all').textContent = allItems.length;
         document.getElementById('count-oshi').textContent = oshiCount;
-        document.getElementById('count-ai').textContent = aiCount;
         document.getElementById('count-figure').textContent = figCount;
+        document.getElementById('count-anime').textContent = animeCount;
         document.getElementById('count-saved').textContent = savedCount;
       }
 
@@ -1205,8 +1205,8 @@
         const q = query.toLowerCase();
         return allItems.filter(function (item) {
           if (activeTab === 'oshi' && !isOshiItem(item)) return false;
-          if (activeTab === 'ai' && item.kind !== 'ai') return false;
           if (activeTab === 'figure' && item.kind !== 'figure') return false;
+          if (activeTab === 'anime' && item.kind !== 'anime') return false;
           if (activeTab === 'saved' && !savedIds.has(item.id)) return false;
           if (q) {
             const hay = [item.title, item.meta, item.summary, item.source_name, item.date].join(' ').toLowerCase();

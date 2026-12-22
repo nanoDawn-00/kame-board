@@ -1,7 +1,7 @@
 {
   "name": "亀の情報ボード",
   "short_name": "亀ボード",
-  "description": "毎朝のAI開発ネタ＆美少女プライズフィギュア新作まとめ",
+  "description": "毎朝の推しウォッチ＆美少女プライズフィギュア新作まとめ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
