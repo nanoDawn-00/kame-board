@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-23T08:32:08+09:00",
+  "updatedAt": "2026-12-24T08:31:56+09:00",
   "items": [
+    {
+      "id": "oshi-1224-matosure-perfume",
+      "kind": "anime",
+      "date": "2026-12-24",
+      "order": 0,
+      "favorite": true,
+      "matched_watch": [
+        "魔都精兵のスレイブ"
+      ],
+      "title": "【魔都精兵のスレイブ2】組長5人イメージ オードトワレ（全5種）予約受付開始",
+      "meta": "COZY WAVE（マイファボ） ／ 予約 2026年12月23日〜2027年1月18日 ／ 各6,600円（税込）",
+      "summary": "羽前京香・出雲天花・上運天美羅・東風舞希・山城恋の魔防隊組長5人をイメージした25mLオードトワレの予約受付が12月23日よりスタート（2027年2月下旬発売予定）。",
+      "url": "https://www.value-press.com/pressrelease/386823",
+      "image": "images/oshi-1224-matosure-perfume.jpg",
+      "source_name": "valuepress"
+    },
+    {
+      "id": "fig-544580",
+      "kind": "figure",
+      "date": "2026-12-24",
+      "order": 0,
+      "title": "【シャドウバース】ぬーどるストッパーフィギュア プロシードハート・オーキス",
+      "meta": "フリュー ／ 2027年6月展開予定",
+      "summary": "『シャドウバース ワールズビヨンド』より「プロシードハート・オーキス」のぬーどるストッパープライズフィギュア彩色原型が公開されました。",
+      "url": "https://figsoku.net/blog-entry-544580.html",
+      "image": "images/fig-544580.jpg",
+      "source_name": "fig速"
+    },
     {
       "id": "oshi-1223-anaru-bd1",
       "kind": "anime",
