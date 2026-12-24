@@ -1,6 +1,54 @@
 {
-  "updatedAt": "2026-12-24T08:31:56+09:00",
+  "updatedAt": "2026-12-25T08:32:56+09:00",
   "items": [
+    {
+      "id": "oshi-1225-matosure-ueno",
+      "kind": "anime",
+      "date": "2026-12-25",
+      "order": 0,
+      "title": "【魔都精兵のスレイブ2】POP UP SHOP 2027 in 上野マルイ（2027/1/8〜1/17開催）",
+      "meta": "上野マルイ 5F カレンダリウム ／ 2027年1月8日〜1月17日",
+      "summary": "羽前京香・東風舞希・山城恋の描き下ろし「シャンパンジャケット」ver.グッズや原作カラーイラスト商品を販売。税込3,000円購入ごとに抱き枕カバー等が当たる抽選会も実施。",
+      "url": "https://collabo-cafe.com/events/collabo/matoseiheislave-champagne-jacket-popup-ueno-marui-2027/",
+      "image": "images/oshi-1225-matosure-ueno.jpg",
+      "source_name": "コラボカフェ",
+      "favorite": true,
+      "matched_watch": [
+        "魔都精兵のスレイブ"
+      ]
+    },
+    {
+      "id": "oshi-1225-hina-ameagari",
+      "kind": "anime",
+      "date": "2026-12-25",
+      "order": 1,
+      "title": "【アオのハコ】描き下ろし「雨上がり ver.」グッズ一般発売（ベルハウス）",
+      "meta": "ベルハウス ／ 2026年12月一般発売",
+      "summary": "鹿野千夏・蝶野雛・守屋菖蒲が傘を差した私服姿の描き下ろしイラストグッズ。アクリルスタンド、ジオラマ、ミニ色紙、スリムタペストリー、缶バッジなどが登場。",
+      "url": "https://collabo-cafe.com/events/collabo/aonohako-after-rain-ver-bellhouse-anime-store-goods2026/",
+      "image": "images/oshi-1225-hina-ameagari.jpg",
+      "source_name": "コラボカフェ",
+      "favorite": true,
+      "matched_watch": [
+        "蝶野雛"
+      ]
+    },
+    {
+      "id": "oshi-1225-ume-3rdperiod",
+      "kind": "anime",
+      "date": "2026-12-25",
+      "order": 2,
+      "title": "【学園アイドルマスター】「The 3rd Period BeComing;」Kアリーナ横浜公演＆花海佑芽出演・先行受付中",
+      "meta": "Kアリーナ横浜 ／ 2027年6月12日・13日（先行〜2027/1/3）",
+      "summary": "松田彩音さん（花海佑芽役）らが出演するKアリーナ横浜2DAYS公演のアソビストアプレミアム会員先行が1月3日まで受付中。12/24年末感謝祭まとめではガラクタロードガシャ（12/26〜）等も紹介。",
+      "url": "https://idolmaster-official.jp/news/01_20511",
+      "image": "images/oshi-1225-ume-3rdperiod.jpg",
+      "source_name": "アイドルマスター公式",
+      "favorite": true,
+      "matched_watch": [
+        "花海佑芽"
+      ]
+    },
     {
       "id": "oshi-1224-matosure-perfume",
       "kind": "anime",
