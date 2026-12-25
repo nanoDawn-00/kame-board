@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-25T08:32:56+09:00",
+  "updatedAt": "2026-12-26T08:32:14+09:00",
   "items": [
+    {
+      "id": "oshi-1226-anaru-ep12",
+      "kind": "anime",
+      "date": "2026-12-26",
+      "order": 0,
+      "title": "【生徒会にも穴はある！】TVアニメ 第12話（最終回）本日12月26日 深夜0:30〜放送",
+      "meta": "TOKYO MXほか ／ 2026年12月26日 深夜0:30〜",
+      "summary": "海を満喫してバーベキューを楽しむ中、ひとり洗い物をする寿子を見つけた梅。第12話（最終回）が本日12月26日（土）深夜0:30よりTOKYO MXほかで放送。",
+      "url": "https://thetv.jp/program/0001062247/",
+      "image": "images/oshi-1226-anaru-ep12.jpg",
+      "source_name": "WEBザテレビジョン",
+      "favorite": true,
+      "matched_watch": [
+        "生徒会にも穴はある！"
+      ]
+    },
+    {
+      "id": "oshi-1226-hina-animestore",
+      "kind": "anime",
+      "date": "2026-12-26",
+      "order": 1,
+      "title": "【アオのハコ】グッズ全95点（蝶野雛ほかアクスタ・タペストリー等）予約受付中",
+      "meta": "Anime Store.JP ／ 予約受付 〜2027年1月17日（3月中旬発売予定）",
+      "summary": "鹿野千夏・蝶野雛・猪股大喜らの描き下ろしや「Ani-Art clear label」など全95点がAnime Store.JPで2027年1月17日まで予約受付中。",
+      "url": "https://collabo-cafe.com/events/collabo/aonohako-goods-anime-store-202612-resale/",
+      "image": "images/oshi-1226-hina-animestore.jpg",
+      "source_name": "コラボカフェ",
+      "favorite": true,
+      "matched_watch": [
+        "蝶野雛"
+      ]
+    },
     {
       "id": "oshi-1225-matosure-ueno",
       "kind": "anime",
